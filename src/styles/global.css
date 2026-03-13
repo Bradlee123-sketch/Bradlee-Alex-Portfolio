@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; background: #f7f0e8; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #f7f0e8; }
+::-webkit-scrollbar-thumb { background: #cc0000; border-radius: 2px; }
+
+button:focus { outline: none; }
+input::placeholder,
+textarea::placeholder {
+  color: #aaa;
+  font-family: 'Barlow', sans-serif;
+  letter-spacing: 2px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+/* ── KEYFRAMES ── */
+@keyframes drawLine   { to { stroke-dashoffset: 0; } }
+@keyframes fadeUp     { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn    { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes float      { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes spinWeb    { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pulse      { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.05); } }
+@keyframes glitch     {
+  0%, 92%, 100% { clip-path: none; transform: none; }
+  93%  { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);  transform: translate(-4px, 2px);  }
+  95%  { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);  transform: translate(4px, -2px);  }
+  97%  { clip-path: polygon(0 0%,  100% 0%,  100% 20%, 0 20%);  transform: translate(2px, 4px);   }
+}
+@keyframes webExpand  { from { transform: translate(-50%,-50%) scale(0); opacity: 0.9; } to { transform: translate(-50%,-50%) scale(1.4); opacity: 0; } }
+@keyframes borderPulse{ 0%, 100% { border-color: #cc000022; } 50% { border-color: #cc0000aa; } }
+@keyframes flame      { 0% { transform: scaleY(1) translateY(0); } 100% { transform: scaleY(1.3) translateY(-4px); } }
+@keyframes cardFlipIn { from { opacity: 0; transform: translateY(50px) rotateX(-40deg) scale(0.8); } to { opacity: 1; transform: translateY(0) rotateX(0deg) scale(1); } }
+
+@keyframes orbPath1 { 0%{transform:translate(0,0)} 25%{transform:translate(180px,-120px)} 50%{transform:translate(320px,60px)} 75%{transform:translate(100px,180px)} 100%{transform:translate(0,0)} }
+@keyframes orbPath2 { 0%{transform:translate(0,0)} 20%{transform:translate(-200px,80px)} 45%{transform:translate(-80px,-140px)} 70%{transform:translate(150px,-60px)} 100%{transform:translate(0,0)} }
+@keyframes orbPath3 { 0%{transform:translate(0,0)} 30%{transform:translate(260px,100px)} 60%{transform:translate(-100px,200px)} 100%{transform:translate(0,0)} }
+@keyframes orbPath4 { 0%{transform:translate(0,0)} 35%{transform:translate(-160px,-80px)} 65%{transform:translate(200px,-160px)} 100%{transform:translate(0,0)} }
+@keyframes orbPath5 { 0%{transform:translate(0,0)} 40%{transform:translate(100px,160px)} 75%{transform:translate(-180px,40px)} 100%{transform:translate(0,0)} }
+@keyframes orbPath6 { 0%{transform:translate(0,0)} 25%{transform:translate(-240px,60px)} 55%{transform:translate(60px,-180px)} 80%{transform:translate(180px,80px)} 100%{transform:translate(0,0)} }
+
+/* ── NAV ── */
+.nav-item { transition: color 0.2s; position: relative; }
+.nav-item::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #cc0000; transition: width 0.3s; }
+.nav-item:hover::after, .nav-item.active::after { width: 100%; }
+.nav-item:hover { color: #cc0000 !important; }
+
+/* ── BUTTONS ── */
+.cta-btn { transition: all 0.25s ease; position: relative; overflow: hidden; }
+.cta-btn::before { content: ''; position: absolute; inset: 0; background: #8b0000; transform: translateX(-100%); transition: transform 0.3s; z-index: 0; }
+.cta-btn:hover::before { transform: translateX(0); }
+.cta-btn span { position: relative; z-index: 1; }
+.cta-btn:hover { transform: scale(1.05) !important; box-shadow: 0 8px 30px rgba(204,0,0,0.5) !important; }
+
+/* ── PROJECT CARDS ── */
+.project-card { transition: transform 0.3s, box-shadow 0.3s; border: 1.5px solid #cc000022; animation: borderPulse 3s infinite; }
+.project-card:hover { transform: translateY(-10px) rotate(-1deg) !important; box-shadow: 8px 16px 40px rgba(204,0,0,0.2), -4px -4px 20px rgba(204,0,0,0.08) !important; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links-desktop { display: none !important; }
+  .hamburger-btn     { display: flex !important; }
+  #home              { flex-direction: column !important; padding-top: 100px !important; align-items: center !important; padding-bottom: 80px !important; gap: 40px !important; }
+  .hero-photo        { max-width: 100% !important; padding: 0 6vw !important; }
+  .hero-content      { max-width: 100% !important; padding: 0 6vw !important; }
+  #about, #skills, #projects, #contact, #education { padding: 60px 6vw !important; }
+  .project-grid      { grid-template-columns: 1fr !important; }
+  .edu-grid          { grid-template-columns: 1fr !important; }
+  footer             { flex-direction: column !important; gap: 16px !important; text-align: center !important; }
+}
+@media (max-width: 480px) {
+  .hero-buttons        { flex-direction: column !important; width: 100% !important; }
+  .hero-buttons button { width: 100% !important; }
+}
